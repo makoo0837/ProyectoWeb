@@ -1,0 +1,61 @@
+/* ===== FORMULARIOS DE AUTH ===== */
+.input-group-text {
+    background-color: var(--light-bg);
+    border-color: #dee2e6;
+}
+
+.input-group .form-control:focus {
+    box-shadow: none;
+    border-color: var(--accent);
+}
+
+.input-group .form-control:focus + .input-group-text,
+.input-group .form-control:focus ~ .btn {
+    border-color: var(--accent);
+}
+
+/* Toggle password button */
+.toggle-password {
+    border-color: #dee2e6;
+    border-left: none !important;
+}
+
+.toggle-password:hover {
+    background-color: #f8f9fa;
+}
+
+/* Botón principal */
+.btn-accent {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    transition: all 0.2s ease;
+}
+
+.btn-accent:hover {
+    background-color: #0096c7;
+    border-color: #0096c7;
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Icono circular */
+.bg-accent {
+    background-color: var(--accent) !important;
+}
+
+/* Links destacados */
+.text-accent {
+    color: var(--accent) !important;
+}
+
+.text-accent:hover {
+    color: #0096c7 !important;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .card-body {
+        padding: 1.5rem !important;
+    }
+}
