@@ -7,23 +7,26 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Run the migrations: Agregar columnas role y phone a users
      */
     public function up(): void
     {
-         Schema::table('users', function (Blueprint $table) {
-            $table->enum('role', ['admin', 'staff', 'customer'])->default('customer')->after('password');
+        Schema::table('users', function (Blueprint $table) {
+            $table->enum('role', ['admin', 'staff', 'customer'])
+                  ->default('customer')
+                  ->after('password');
+            
             $table->string('phone')->nullable()->after('role');
         });
     }
 
     /**
-     * Reverse the migrations.
+     * Reverse the migrations: Eliminar columnas si se revierte
      */
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-          $table->dropColumn(['role', 'phone']);
-        })
+            $table->dropColumn(['role', 'phone']);
+        });
     }
 };

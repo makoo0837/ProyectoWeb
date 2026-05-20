@@ -168,22 +168,37 @@
                     </li>
                     <li class="nav-item"><a class="nav-link" href="#exhibiciones">Aprende sobre el oceano</a></li>
                    
-                    @auth
-                        <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">Mi Panel</a></li>
+                  @auth
+                    <!-- Mostrar enlace según el rol del usuario -->
+                    @if(auth()->user()->isAdmin())
                         <li class="nav-item">
-                            <form method="POST" action="{{ route('logout') }}" class="d-inline">
-                                @csrf
-                                <button type="submit" class="btn btn-sm btn-outline-light">Salir</button>
-                            </form>
-                        </li>
-                    @else
-                        <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Iniciar Sesión</a></li>
-                        <li class="nav-item">
-                            <a class="btn btn-accent" href="{{ route('register') }}">
-                                <i class="bi bi-calendar-check me-1"></i>Reservar
+                            <a class="nav-link text-warning" href="{{ route('admin.dashboard') }}">
+                                <i class="bi bi-speedometer2 me-1"></i>Panel Admin
                             </a>
                         </li>
-                    @endauth
+                    @elseif(auth()->user()->role === 'staff')
+                        <li class="nav-item">
+                            <a class="nav-link text-info" href="{{ route('staff.validator') }}">
+                                <i class="bi bi-qr-code-scan me-1"></i>Validador
+                            </a>
+                        </li>
+                    @else
+                        <!-- Para clientes: mostrar "Mis Reservas" o quitar el enlace -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('home') }}">
+                                <i class="bi bi-house me-1"></i>Inicio
+                            </a>
+                        </li>
+                    @endif
+                    
+                    <!-- Logout -->
+                    <li class="nav-item">
+                        <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-outline-light">Salir</button>
+                        </form>
+                    </li>
+                @endauth
                 </ul>
             </div>
         </div>

@@ -39,6 +39,9 @@ Route::get('/bookings/{booking}', [BookingController::class, 'show'])->name('boo
 Route::get('/species', [SpeciesController::class, 'index'])->name('species.index');
 Route::get('/species/{id}', [SpeciesController::class, 'show'])->name('species.show');
 
+// Rutas informativas
+Route::view('/about', 'pages.about')->name('about');
+
 /*
 |--------------------------------------------------------------------------
 | RUTAS DE AUTENTICACIÓN BÁSICA (Manuales - Sin Breeze)
