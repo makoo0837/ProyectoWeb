@@ -4,20 +4,21 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 
-#[Fillable([
-    'user_id', 'exhibition_id', 'rating', 'comment', 'is_approved'
-])]
 class Review extends Model
 {
-    protected function casts(): array
-    {
-        return [
-            'is_approved' => 'boolean',
-            'rating' => 'integer',
-        ];
-    }
+    protected $fillable = [
+        'user_id', 
+        'exhibition_id', 
+        'rating', 
+        'comment', 
+        'is_approved'
+    ];
+
+    protected $casts = [
+        'is_approved' => 'boolean',
+        'rating' => 'integer',
+    ];
 
     // 🔗 Relaciones
     public function user(): BelongsTo

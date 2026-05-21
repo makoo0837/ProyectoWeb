@@ -144,7 +144,7 @@
 <body class="d-flex flex-column min-vh-100">
 
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow">
+   <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow">
         <div class="container">
             <a class="navbar-brand fw-bold fs-4" href="{{ route('home') }}">
                 <i class="bi bi-water me-2"></i>Acuario 
@@ -168,37 +168,47 @@
                     </li>
                     <li class="nav-item"><a class="nav-link" href="#exhibiciones">Aprende sobre el oceano</a></li>
                    
-                  @auth
-                    <!-- Mostrar enlace según el rol del usuario -->
-                    @if(auth()->user()->isAdmin())
+                    @auth
+                        @if(auth()->user()->isAdmin())
+                            <li class="nav-item">
+                                <a class="nav-link text-warning" href="{{ route('admin.dashboard') }}">
+                                    <i class="bi bi-speedometer2 me-1"></i>Panel Admin
+                                </a>
+                            </li>
+                        @elseif(auth()->user()->role === 'staff')
+                            <li class="nav-item">
+                                <a class="nav-link text-info" href="{{ route('staff.validator') }}">
+                                    <i class="bi bi-qr-code-scan me-1"></i>Validador
+                                </a>
+                            </li>
+                        @else
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('customer.bookings') }}">
+                                    <i class="bi bi-calendar-check me-1"></i>Mis Reservas
+                                </a>
+                            </li>
+                        @endif
+                        
                         <li class="nav-item">
-                            <a class="nav-link text-warning" href="{{ route('admin.dashboard') }}">
-                                <i class="bi bi-speedometer2 me-1"></i>Panel Admin
-                            </a>
-                        </li>
-                    @elseif(auth()->user()->role === 'staff')
-                        <li class="nav-item">
-                            <a class="nav-link text-info" href="{{ route('staff.validator') }}">
-                                <i class="bi bi-qr-code-scan me-1"></i>Validador
-                            </a>
+                            <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                                @csrf
+                                <button type="submit" class="btn btn-sm btn-outline-light">
+                                    <i class="bi bi-box-arrow-right me-1"></i>Log out
+                                </button>
+                            </form>
                         </li>
                     @else
-                        <!-- Para clientes: mostrar "Mis Reservas" o quitar el enlace -->
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('home') }}">
-                                <i class="bi bi-house me-1"></i>Inicio
+                            <a class="nav-link" href="{{ route('login') }}">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar Sesión
                             </a>
                         </li>
-                    @endif
-                    
-                    <!-- Logout -->
-                    <li class="nav-item">
-                        <form method="POST" action="{{ route('logout') }}" class="d-inline">
-                            @csrf
-                            <button type="submit" class="btn btn-sm btn-outline-light">Salir</button>
-                        </form>
-                    </li>
-                @endauth
+                        <li class="nav-item">
+                            <a class="btn btn-accent btn-sm ms-lg-3" href="{{ route('register') }}">
+                                <i class="bi bi-person-plus me-1"></i>¡Reserva tu visita!
+                            </a>
+                        </li>
+                    @endauth
                 </ul>
             </div>
         </div>
