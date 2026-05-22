@@ -197,7 +197,7 @@
             <!-- Header -->
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
-                    <h2 class="fw-bold text-prussian mb-1">📊 Dashboard</h2>
+                    <h2 class="fw-bold text-prussian mb-1">Dashboard</h2>
                     <p class="text-muted mb-0">Resumen de actividad del acuario</p>
                 </div>
                 <div class="d-flex gap-2">
@@ -290,7 +290,7 @@
             <!-- Stats del Mes -->
             <div class="card shadow-sm mb-4">
                 <div class="card-header bg-white border-0 py-3">
-                    <h5 class="mb-0 fw-semibold text-prussian">📈 Resumen del Mes</h5>
+                    <h5 class="mb-0 fw-semibold text-prussian">Resumen del Mes</h5>
                 </div>
                 <div class="card-body">
                     <div class="row text-center">
@@ -315,7 +315,7 @@
                 <div class="col-lg-7">
                     <div class="card shadow-sm h-100">
                         <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
-                            <h5 class="mb-0 fw-semibold text-prussian">🎫 Reservas Recientes</h5>
+                            <h5 class="mb-0 fw-semibold text-prussian">Reservas Recientes</h5>
                             <a href="{{ route('admin.bookings.index') }}" class="btn btn-sm btn-outline-yale">
                                 Ver todas <i class="bi bi-arrow-right"></i>
                             </a>
@@ -374,7 +374,7 @@
                 <div class="col-lg-5">
                     <div class="card shadow-sm h-100">
                         <div class="card-header bg-white border-0 py-3">
-                            <h5 class="mb-0 fw-semibold text-prussian">🐠 Ocupación Hoy</h5>
+                            <h5 class="mb-0 fw-semibold text-prussian">Ocupación Hoy</h5>
                         </div>
                         <div class="card-body">
                             @forelse($exhibitionsOccupancy ?? [] as $exhibition)
@@ -413,7 +413,7 @@
 
             <!-- Quick Actions -->
             <div class="mt-4">
-                <h5 class="fw-semibold text-prussian mb-3">⚡ Acciones Rápidas</h5>
+                <h5 class="fw-semibold text-prussian mb-3">Acciones Rápidas</h5>
                 <div class="row g-3">
                     <div class="col-md-3 col-6">
                         <a href="{{ route('admin.exhibitions.create') }}" class="quick-action">

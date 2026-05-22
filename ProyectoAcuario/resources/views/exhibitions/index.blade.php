@@ -6,7 +6,7 @@
 <!-- Hero Section -->
 <section class="hero-section">
     <div class="container text-center">
-        <h1 class="display-4 fw-bold mb-3">🌊 Descubre Nuestro Acuario</h1>
+        <h1 class="display-4 fw-bold mb-3">Descubre Nuestro Acuario</h1>
         <p class="lead mb-4">Explora las maravillas del mundo submarino con una experiencia inmersiva única.</p>
         <a href="#exhibiciones" class="btn btn-accent btn-lg">
             <i class="bi bi-eye me-2"></i>Ver Exhibiciones

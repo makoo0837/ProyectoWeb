@@ -33,7 +33,6 @@
     <div class="container-fluid">
         <div class="row g-4">
             
-            <!-- Sidebar -->
             <aside class="col-lg-3 col-xl-2">
                 <div class="admin-sidebar">
                     <div class="sidebar-brand"><i class="bi bi-shield-lock-fill text-cerulean"></i> Admin Panel</div>
@@ -52,7 +51,6 @@
                 </div>
             </aside>
 
-            <!-- Main Content -->
             <main class="col-lg-9 col-xl-10">
                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
                     <div>
@@ -122,16 +120,44 @@
                                                     <a href="{{ route('admin.exhibitions.edit', $ex) }}" class="btn btn-outline-yale" title="Editar">
                                                         <i class="bi bi-pencil"></i>
                                                     </a>
-                                                    <form action="{{ route('admin.exhibitions.destroy', $ex) }}" method="POST" class="d-inline" onsubmit="return confirm('¿Desactivar esta exhibición?');">
-                                                        @csrf @method('DELETE')
-                                                        <button type="submit" class="btn btn-outline-danger" title="Desactivar">
-                                                            <i class="bi bi-trash"></i>
-                                                        </button>
-                                                    </form>
+                                                    
+                                                    <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $ex->id }}" title="Desactivar">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
                                                 </div>
                                             </td>
                                         </tr>
-                                    @empty
+
+                                        <div class="modal fade" id="deleteModal{{ $ex->id }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ $ex->id }}" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered">
+                                                <div class="modal-content border-0 shadow" style="border-radius: 1rem;">
+                                                    <div class="modal-header bg-danger text-white border-0" style="border-radius: 1rem 1rem 0 0;">
+                                                        <h5 class="modal-title fw-bold" id="deleteModalLabel{{ $ex->id }}">
+                                                            <i class="bi bi-exclamation-triangle-fill me-2"></i> ¿Desactivar exhibición?
+                                                        </h5>
+                                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body p-4 text-center">
+                                                        <p class="fs-5 fw-bold text-prussian mb-2">Vas a desactivar: "{{ $ex->name }}"</p>
+                                                        <p class="text-muted small mb-0">
+                                                            Esta acción ocultará el tanque del sitio web público y pausará el agendamiento de nuevas reservas. Puedes revertir esto editando el registro.
+                                                        </p>
+                                                    </div>
+                                                    <div class="modal-footer bg-light border-0 justify-content-center" style="border-radius: 0 0 1rem 1rem;">
+                                                        <button type="button" class="btn btn-outline-secondary btn-sm px-4" data-bs-dismiss="modal">Cancelar</button>
+                                                        
+                                                        <form action="{{ route('admin.exhibitions.destroy', $ex) }}" method="POST" class="d-inline">
+                                                            @csrf 
+                                                            @method('DELETE')
+                                                            <button type="submit" class="btn btn-danger btn-sm px-4 fw-semibold">
+                                                                Confirmar
+                                                            </button>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        @empty
                                         <tr>
                                             <td colspan="6" class="text-center py-5 text-muted">
                                                 <i class="bi bi-inbox fs-1 d-block mb-3 opacity-50"></i>
