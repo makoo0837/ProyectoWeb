@@ -39,6 +39,7 @@
                     <nav class="nav flex-column">
                         <a class="nav-link" href="{{ route('admin.dashboard') }}"><i class="bi bi-speedometer2"></i> Dashboard</a>
                         <a class="nav-link active" href="{{ route('admin.exhibitions.index') }}"><i class="bi bi-water"></i> Exhibiciones</a>
+                        <a class="nav-link active" href="{{ route('admin.species.index') }}"><i class="bi bi-fish"></i> Especies</a>
                         <a class="nav-link" href="{{ route('admin.bookings.index') }}"><i class="bi bi-calendar-check"></i> Reservas</a>
                         <a class="nav-link" href="{{ route('admin.timeslots.index') }}"><i class="bi bi-clock"></i> Franjas Horarias</a>
                         <hr class="my-3 border-secondary opacity-20">

@@ -166,6 +166,14 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     
     // CRUD de Exhibiciones (Admin)
     Route::resource('exhibitions', AdminExhibitionController::class);
+
+    // RUTAS DE ESPECIES PARA EL ADMINISTRADOR
+    Route::get('/species', [SpeciesController::class, 'adminIndex'])->name('species.index');
+    Route::get('/species/create', [SpeciesController::class, 'create'])->name('species.create');
+    Route::post('/species', [SpeciesController::class, 'store'])->name('species.store');
+    Route::get('/species/{id}/edit', [SpeciesController::class, 'edit'])->name('species.edit');
+    Route::put('/species/{id}', [SpeciesController::class, 'update'])->name('species.update');
+    Route::delete('/species/{id}', [SpeciesController::class, 'destroy'])->name('species.destroy');
     
     // Gestión de Reservas (Admin)
     Route::get('/bookings', [AdminBookingController::class, 'index'])->name('bookings.index');

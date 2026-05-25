@@ -9,16 +9,7 @@ use Illuminate\Http\Request;
 
 class TimeSlotController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware(function ($request, $next) {
-            if (!auth()->check() || !auth()->user()->isAdmin()) {
-                abort(403);
-            }
-            return $next($request);
-        });
-    }
-
+   
     public function index(Request $request)
     {
         $query = TimeSlot::with('exhibition');

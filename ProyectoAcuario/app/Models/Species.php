@@ -2,30 +2,27 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 
-#[Fillable([
-    'exhibition_id', 'common_name', 'scientific_name', 'description',
-    'image', 'danger_level', 'conservation_status'
-])]
 class Species extends Model
 {
-    // 🔗 Relaciones
-    public function exhibition(): BelongsTo
+    use HasFactory;
+
+    // Campos permitidos para guardarse en masa
+    protected $fillable = [
+        'exhibition_id',
+        'common_name',
+        'scientific_name',
+        'description',
+        'image', // Cambiado a 'image' para coincidir con tu migración
+        'danger_level',
+        'conservation_status'
+    ];
+
+    // Relación con la exhibición
+    public function exhibition()
     {
         return $this->belongsTo(Exhibition::class);
-    }
-
-    // 🎯 Helpers
-    public function getDangerBadgeAttribute(): string
-    {
-        return match($this->danger_level) {
-            'low' => '<span class="badge bg-success">Bajo</span>',
-            'medium' => '<span class="badge bg-warning text-dark">Medio</span>',
-            'high' => '<span class="badge bg-danger">Alto</span>',
-            default => '<span class="badge bg-secondary">N/A</span>',
-        };
     }
 }

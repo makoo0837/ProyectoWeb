@@ -169,6 +169,9 @@
                     <a class="nav-link" href="{{ route('admin.exhibitions.index') }}">
                         <i class="bi bi-water"></i> Exhibiciones
                     </a>
+                    <a class="nav-link" href="{{ route('admin.species.index') }}">
+                        <i class="bi bi-calendar-check"></i> Especies Marinas
+                    </a>
                     <a class="nav-link" href="{{ route('admin.bookings.index') }}">
                         <i class="bi bi-calendar-check"></i> Reservas
                     </a>
