@@ -16,8 +16,6 @@ class TimeSlot extends Model
     {
         return [
             'date' => 'date',
-            'time_start' => 'datetime:H:i',
-            'time_end' => 'datetime:H:i',
         ];
     }
 
