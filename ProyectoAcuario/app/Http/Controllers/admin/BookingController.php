@@ -71,15 +71,19 @@ class BookingController extends Controller
     {
         // Cancelar booking y liberar tickets
         if ($booking->status !== 'cancelled') {
-            // Devolver tickets al contador
+            $affectedSlotIds = [];
             foreach ($booking->tickets as $ticket) {
                 $ticket->timeSlot->decrement('tickets_sold');
+                $affectedSlotIds[] = $ticket->time_slot_id;
             }
-            
-            // Actualizar status de time_slot si hay disponibilidad
-            $booking->tickets->first()?->timeSlot->update([
-                'status' => 'available'
-            ]);
+
+            // Actualizar el status de cada timeslot afectado
+            foreach (array_unique($affectedSlotIds) as $slotId) {
+                $slot = $booking->tickets->firstWhere('time_slot_id', $slotId)?->timeSlot;
+                if ($slot && $slot->status !== 'closed') {
+                    $slot->update(['status' => 'available']);
+                }
+            }
         }
 
         $booking->update(['status' => 'cancelled']);
@@ -93,7 +97,6 @@ class BookingController extends Controller
     {
         $booking->update([
             'status' => 'confirmed',
-            'confirmed_at' => now(),
         ]);
 
         return back()->with('success', 'Reserva confirmada');
