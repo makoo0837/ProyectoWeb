@@ -22,11 +22,12 @@ class CustomerController extends Controller
     {
         $user = $request->user();
         $totalBookings = Booking::where('user_id', $user->id)->count();
-        $totalSpent    = Booking::where('user_id', $user->id)
-            ->where('payment_status', 'paid')
-            ->sum('total_amount');
+        $bookings = Booking::where('user_id', $user->id)
+            ->with(['tickets.timeSlot.exhibition'])
+            ->latest()
+            ->paginate(5, ['*'], 'bookings_page');
 
-        return view('customer.profile', compact('user', 'totalBookings', 'totalSpent'));
+        return view('customer.profile', compact('user', 'totalBookings', 'bookings'));
     }
 
     public function updateProfile(Request $request)

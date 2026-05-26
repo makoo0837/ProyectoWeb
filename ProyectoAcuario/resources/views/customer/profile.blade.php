@@ -124,18 +124,10 @@
             </div>
 
             {{-- Estadísticas --}}
-            <div class="row g-2 mb-3">
-                <div class="col-6">
-                    <div class="stat-pill">
-                        <div class="value">{{ $totalBookings }}</div>
-                        <div class="label">Reservas</div>
-                    </div>
-                </div>
-                <div class="col-6">
-                    <div class="stat-pill">
-                        <div class="value">${{ number_format($totalSpent, 0) }}</div>
-                        <div class="label">Invertido</div>
-                    </div>
+            <div class="mb-3">
+                <div class="stat-pill">
+                    <div class="value">{{ $totalBookings }}</div>
+                    <div class="label">Reservas realizadas</div>
                 </div>
             </div>
 
@@ -218,11 +210,6 @@
                                 </div>
                                 @error('phone')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                             </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label fw-semibold small">Rol</label>
-                                <input type="text" class="form-control bg-light" value="Cliente" disabled>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -300,6 +287,86 @@
                 </div>
 
             </form>
+
+            {{-- ======= HISTORIAL DE RESERVAS ======= --}}
+            <div class="profile-card mt-4">
+                <div class="card-header-custom d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-clock-history fs-5"></i>
+                        <span class="fw-semibold">Historial de Reservas</span>
+                    </div>
+                    <a href="{{ route('customer.bookings') }}" class="btn btn-sm btn-outline-light">
+                        Ver todas <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+
+                @forelse($bookings as $booking)
+                    <div class="border-bottom px-4 py-3 d-flex flex-wrap align-items-center justify-content-between gap-2"
+                         style="transition: background .15s;"
+                         onmouseover="this.style.background='rgba(3,64,120,0.03)'"
+                         onmouseout="this.style.background=''">
+
+                        <div class="d-flex align-items-start gap-3">
+                            {{-- Icono de estado --}}
+                            <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
+                                 style="width:40px;height:40px;
+                                 background:{{ $booking->status === 'confirmed' ? 'rgba(25,135,84,0.12)' :
+                                               ($booking->status === 'cancelled'  ? 'rgba(220,53,69,0.12)' :
+                                               ($booking->status === 'completed'  ? 'rgba(13,110,253,0.12)' : 'rgba(255,193,7,0.15)')) }};">
+                                <i class="bi {{ $booking->status === 'confirmed' ? 'bi-check-circle-fill text-success' :
+                                               ($booking->status === 'cancelled'  ? 'bi-x-circle-fill text-danger' :
+                                               ($booking->status === 'completed'  ? 'bi-check2-all text-primary' : 'bi-hourglass-split text-warning')) }}"></i>
+                            </div>
+
+                            <div>
+                                <div class="fw-semibold text-prussian small">
+                                    {{ $booking->tickets->first()?->timeSlot?->exhibition?->name ?? 'Exhibición no disponible' }}
+                                    @if($booking->tickets->count() > 1)
+                                        <span class="text-muted fw-normal">+{{ $booking->tickets->count() - 1 }} más</span>
+                                    @endif
+                                </div>
+                                <div class="text-muted" style="font-size:.8rem;">
+                                    <i class="bi bi-calendar3 me-1"></i>
+                                    {{ $booking->tickets->first()?->timeSlot?->date?->format('d/m/Y') ?? '—' }}
+                                    &nbsp;·&nbsp;
+                                    <code style="font-size:.75rem;">{{ $booking->booking_code }}</code>
+                                </div>
+                                <div class="mt-1">
+                                    <span class="status-badge status-{{ $booking->status }}" style="font-size:.68rem; padding:.2em .6em;">
+                                        {{ ucfirst($booking->status) }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-end">
+                            <div class="fw-bold text-yale">${{ number_format($booking->total_amount, 2) }}</div>
+                            <div class="text-muted" style="font-size:.75rem;">
+                                {{ $booking->tickets->count() }} {{ Str::plural('entrada', $booking->tickets->count()) }}
+                            </div>
+                            <a href="{{ route('bookings.show', $booking) }}"
+                               class="btn btn-sm btn-outline-yale mt-1" style="font-size:.75rem; padding:.2rem .6rem;">
+                                <i class="bi bi-eye me-1"></i>Ver
+                            </a>
+                        </div>
+                    </div>
+                @empty
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi bi-calendar-x fs-1 d-block mb-2 opacity-40"></i>
+                        Aún no tienes reservas.
+                        <a href="{{ route('exhibitions.index') }}" class="d-block mt-2 text-yale">
+                            Explorar exhibiciones <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                @endforelse
+
+                @if($bookings->hasPages())
+                    <div class="px-4 py-3">
+                        {{ $bookings->links() }}
+                    </div>
+                @endif
+            </div>
+
         </div>
 
     </div>
