@@ -49,8 +49,30 @@
                         <h5 class="fw-bold text-yale mb-3">
                             <i class="bi bi-magic me-2 text-cerulean"></i>Generador de Horarios por Lote
                         </h5>
-                        <form action="{{ route('admin.timeslots.generate-bulk') }}" method="POST" class="row g-3">
+                        <form action="{{ route('admin.timeslots.generate-bulk') }}" method="POST" class="row g-3" id="bulkForm">
                             @csrf
+
+                            {{-- Modo de generación --}}
+                            <div class="col-12">
+                                <label class="form-label small fw-bold mb-1">Modo de generación</label>
+                                <div class="d-flex gap-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="generation_mode"
+                                               id="modeRange" value="range" checked>
+                                        <label class="form-check-label small" for="modeRange">
+                                            <i class="bi bi-clock-history me-1"></i>Por rango horario
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="generation_mode"
+                                               id="modeCount" value="count">
+                                        <label class="form-check-label small" for="modeCount">
+                                            <i class="bi bi-list-ol me-1"></i>Por cantidad de franjas
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="col-md-4">
                                 <label class="form-label small fw-bold">Exhibición</label>
                                 <select name="exhibition_id" class="form-select form-select-sm" required>
@@ -71,18 +93,31 @@
                                        value="{{ date('Y-m-d') }}" min="{{ date('Y-m-d') }}" required>
                             </div>
                             <div class="col-6 col-md-2">
-                                <label class="form-label small fw-bold">Inicio del día</label>
+                                <label class="form-label small fw-bold">Hora inicio</label>
                                 <input type="time" name="time_start" class="form-control form-control-sm"
                                        value="09:00" required>
                             </div>
-                            <div class="col-6 col-md-2">
+
+                            {{-- Campo: Hora fin (modo rango) --}}
+                            <div class="col-6 col-md-2" id="fieldTimeEnd">
                                 <label class="form-label small fw-bold">Fin del día</label>
                                 <input type="time" name="time_end" class="form-control form-control-sm"
-                                       value="18:00" required>
+                                       value="18:00">
                             </div>
+
+                            {{-- Campo: Cantidad (modo count) --}}
+                            <div class="col-6 col-md-2 d-none" id="fieldSlotCount">
+                                <label class="form-label small fw-bold">Nº de franjas</label>
+                                <input type="number" name="slot_count" class="form-control form-control-sm"
+                                       value="8" min="1" max="100"
+                                       placeholder="Ej: 8">
+                                <div class="form-text" id="slotCountPreview"></div>
+                            </div>
+
                             <div class="col-6 col-md-2">
                                 <label class="form-label small fw-bold">Intervalo (min)</label>
-                                <input type="number" name="interval" class="form-control form-control-sm"
+                                <input type="number" name="interval" id="bulkInterval"
+                                       class="form-control form-control-sm"
                                        value="60" min="15" max="480" required>
                             </div>
                             <div class="col-12 text-end">
@@ -243,3 +278,47 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+(function () {
+    const modeRange  = document.getElementById('modeRange');
+    const modeCount  = document.getElementById('modeCount');
+    const fieldEnd   = document.getElementById('fieldTimeEnd');
+    const fieldCount = document.getElementById('fieldSlotCount');
+    const timeEndInput  = fieldEnd.querySelector('input');
+    const slotCountInput = fieldCount.querySelector('input');
+    const intervalInput  = document.getElementById('bulkInterval');
+    const preview        = document.getElementById('slotCountPreview');
+    const timeStartInput = document.querySelector('input[name="time_start"]');
+
+    function switchMode() {
+        const isCount = modeCount.checked;
+        fieldEnd.classList.toggle('d-none', isCount);
+        fieldCount.classList.toggle('d-none', !isCount);
+        timeEndInput.required  = !isCount;
+        slotCountInput.required = isCount;
+        if (isCount) updatePreview();
+    }
+
+    function updatePreview() {
+        const start    = timeStartInput.value;
+        const count    = parseInt(slotCountInput.value, 10);
+        const interval = parseInt(intervalInput.value, 10);
+        if (!start || isNaN(count) || isNaN(interval)) { preview.textContent = ''; return; }
+
+        const [h, m]  = start.split(':').map(Number);
+        const totalMin = h * 60 + m + count * interval;
+        const endH = String(Math.floor(totalMin / 60) % 24).padStart(2, '0');
+        const endM = String(totalMin % 60).padStart(2, '0');
+        preview.textContent = `Hasta ~${endH}:${endM}`;
+    }
+
+    modeRange.addEventListener('change', switchMode);
+    modeCount.addEventListener('change', switchMode);
+    slotCountInput.addEventListener('input', updatePreview);
+    intervalInput.addEventListener('input', updatePreview);
+    timeStartInput.addEventListener('input', updatePreview);
+})();
+</script>
+@endpush

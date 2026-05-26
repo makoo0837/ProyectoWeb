@@ -112,27 +112,45 @@ class TimeSlotController extends Controller
      */
     public function generateBulk(Request $request)
     {
-        $validated = $request->validate([
-            'exhibition_id' => 'required|exists:exhibitions,id',
-            'date_from'     => 'required|date|after_or_equal:today',
-            'date_to'       => 'required|date|after_or_equal:date_from',
-            'time_start'    => 'required',
-            'time_end'      => 'required|after:time_start',
-            'interval'      => 'required|integer|min:15|max:480',
-        ]);
+        $mode = $request->input('generation_mode', 'range');
+
+        $rules = [
+            'exhibition_id'   => 'required|exists:exhibitions,id',
+            'date_from'       => 'required|date|after_or_equal:today',
+            'date_to'         => 'required|date|after_or_equal:date_from',
+            'time_start'      => 'required',
+            'interval'        => 'required|integer|min:15|max:480',
+            'generation_mode' => 'required|in:range,count',
+        ];
+
+        if ($mode === 'range') {
+            $rules['time_end'] = 'required|after:time_start';
+        } else {
+            $rules['slot_count'] = 'required|integer|min:1|max:100';
+        }
+
+        $validated = $request->validate($rules);
 
         $exhibition = Exhibition::findOrFail($validated['exhibition_id']);
-
-        // Construir slots del día desde start, end e interval
-        $cursor   = \Carbon\Carbon::createFromTimeString($validated['time_start']);
-        $dayEnd   = \Carbon\Carbon::createFromTimeString($validated['time_end']);
-        $interval = (int) $validated['interval'];
+        $interval   = (int) $validated['interval'];
+        $cursor     = \Carbon\Carbon::createFromTimeString($validated['time_start']);
 
         $slots = [];
-        while ($cursor->copy()->addMinutes($interval)->lte($dayEnd)) {
-            $slotEnd = $cursor->copy()->addMinutes($interval);
-            $slots[] = ['start' => $cursor->format('H:i:s'), 'end' => $slotEnd->format('H:i:s')];
-            $cursor->addMinutes($interval);
+
+        if ($mode === 'count') {
+            $count = (int) $validated['slot_count'];
+            for ($i = 0; $i < $count; $i++) {
+                $slotEnd = $cursor->copy()->addMinutes($interval);
+                $slots[] = ['start' => $cursor->format('H:i:s'), 'end' => $slotEnd->format('H:i:s')];
+                $cursor->addMinutes($interval);
+            }
+        } else {
+            $dayEnd = \Carbon\Carbon::createFromTimeString($validated['time_end']);
+            while ($cursor->copy()->addMinutes($interval)->lte($dayEnd)) {
+                $slotEnd = $cursor->copy()->addMinutes($interval);
+                $slots[] = ['start' => $cursor->format('H:i:s'), 'end' => $slotEnd->format('H:i:s')];
+                $cursor->addMinutes($interval);
+            }
         }
 
         if (empty($slots)) {
