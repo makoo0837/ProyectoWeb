@@ -24,6 +24,10 @@
                href="{{ route('admin.timeslots.index') }}">
                 <i class="bi bi-clock"></i> Franjas Horarias
             </a>
+            <a class="nav-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}"
+               href="{{ route('admin.reports.index') }}">
+                <i class="bi bi-file-earmark-bar-graph"></i> Reportes
+            </a>
             <hr class="my-3 border-secondary opacity-20">
             <a class="nav-link" href="{{ route('staff.validator') }}" target="_blank">
                 <i class="bi bi-qr-code-scan"></i> Validador QR
