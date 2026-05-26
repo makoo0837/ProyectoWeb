@@ -8,6 +8,7 @@ use App\Http\Controllers\TimeslotController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SpeciesController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\CustomerController;
 
 // Admin Controllers
@@ -44,6 +45,7 @@ Route::get('/species/{id}', [SpeciesController::class, 'show'])->name('species.s
 Route::view('/about', 'pages.about')->name('about');
 Route::view('/visitor-info', 'pages.visitor-info')->name('visitor-info');
 Route::view('/faq', 'pages.faq')->name('faq');
+Route::get('/ocean-learn', [PageController::class, 'oceanLearn'])->name('ocean-learn');
 
 /*
 |--------------------------------------------------------------------------
