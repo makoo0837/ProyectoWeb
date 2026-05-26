@@ -1,46 +1,105 @@
 @extends('layouts.app')
 
-@section('title', 'Nueva Franja Horaria')
+@section('title', 'Nueva Franja Horaria - Admin')
 
 @section('content')
-<div class="admin-wrapper py-5 text-prussian" style="background: linear-gradient(135deg, rgba(10,17,40,0.02), rgba(3,64,120,0.05)); min-height: 100vh;">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-md-7">
-                <div class="card p-4 p-md-5 border-0 shadow-sm rounded-4" style="background: white;">
-                    <h3 class="fw-bold text-yale mb-2">Crear Franja Horaria</h3>
-                    <p class="text-muted mb-4">Añade un pase de acceso manual para una exhibición específica.</p>
+<div class="admin-wrapper py-4">
+    <div class="container-fluid">
+        <div class="row g-4">
 
-                    <form action="{{ route('admin.timeslots.store') }}" method="POST">
-                        @csrf
-                        
-                        <div class="mb-3">
-                            <label class="form-label fw-bold small">Exhibición Asociada</label>
-                            <select name="exhibition_id" class="form-select" required>
-                                @foreach($exhibitions ?? [] as $exhibition)
-                                    <option value="{{ $exhibition->id }}">{{ $exhibition->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
+            @include('admin.partials.sidebar')
 
-                        <div class="row g-3 mb-4">
-                            <div class="col-md-6">
-                                <label class="form-label fw-bold small">Hora de Entrada (Apertura de puerta)</label>
-                                <input type="time" name="start_time" class="form-control" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label fw-bold small">Capacidad de Visitantes (Aforo)</label>
-                                <input type="number" name="capacity" class="form-control" value="50" min="1" required>
-                            </div>
-                        </div>
+            <main class="col-lg-9 col-xl-10 text-prussian">
 
-                        <div class="d-flex justify-content-end gap-2">
-                            <a href="{{ route('admin.timeslots.index') }}" class="btn btn-light">Volver</a>
-                            <button type="submit" class="btn btn-accent px-4">Crear Bloque</button>
-                        </div>
-                    </form>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="fw-bold mb-1">Nueva Franja Horaria</h2>
+                        <p class="text-muted mb-0">Añade un turno de acceso para una exhibición</p>
+                    </div>
+                    <a href="{{ route('admin.timeslots.index') }}" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-left me-1"></i> Volver al listado
+                    </a>
                 </div>
-            </div>
+
+                @if($errors->any())
+                    <div class="alert border-0 shadow-sm mb-4" style="background:rgba(220,53,69,0.1); border-left:4px solid #dc3545 !important;">
+                        <i class="bi bi-exclamation-triangle-fill me-2 text-danger"></i>
+                        <strong>Corrige los siguientes errores:</strong>
+                        <ul class="mb-0 mt-1">
+                            @foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <div class="card card-ocean">
+                    <div class="card-body p-4 p-md-5">
+                        <form action="{{ route('admin.timeslots.store') }}" method="POST">
+                            @csrf
+
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Exhibición</label>
+                                    <select name="exhibition_id" class="form-select @error('exhibition_id') is-invalid @enderror" required>
+                                        <option value="">-- Seleccionar exhibición --</option>
+                                        @foreach($exhibitions as $ex)
+                                            <option value="{{ $ex->id }}" {{ old('exhibition_id') == $ex->id ? 'selected' : '' }}>
+                                                {{ $ex->name }} (cap. {{ $ex->capacity_max }})
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    @error('exhibition_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Fecha</label>
+                                    <input type="date" name="date"
+                                           class="form-control @error('date') is-invalid @enderror"
+                                           value="{{ old('date', date('Y-m-d')) }}"
+                                           min="{{ date('Y-m-d') }}" required>
+                                    @error('date')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold">Hora de inicio</label>
+                                    <input type="time" name="time_start"
+                                           class="form-control @error('time_start') is-invalid @enderror"
+                                           value="{{ old('time_start', '09:00') }}" required>
+                                    @error('time_start')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold">Hora de fin</label>
+                                    <input type="time" name="time_end"
+                                           class="form-control @error('time_end') is-invalid @enderror"
+                                           value="{{ old('time_end', '10:00') }}" required>
+                                    @error('time_end')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold">Estado inicial</label>
+                                    <select name="status" class="form-select @error('status') is-invalid @enderror" required>
+                                        <option value="available" {{ old('status', 'available') === 'available' ? 'selected' : '' }}>
+                                            Disponible
+                                        </option>
+                                        <option value="closed" {{ old('status') === 'closed' ? 'selected' : '' }}>
+                                            Cerrado
+                                        </option>
+                                    </select>
+                                    @error('status')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+
+                                <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+                                    <a href="{{ route('admin.timeslots.index') }}" class="btn btn-outline-secondary px-4">Cancelar</a>
+                                    <button type="submit" class="btn btn-accent px-5">
+                                        <i class="bi bi-plus-lg me-1"></i> Crear Franja
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </main>
         </div>
     </div>
 </div>

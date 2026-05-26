@@ -138,6 +138,119 @@
         a:hover {
             color: var(--cerulean);
         }
+
+        /* ===== BOTONES PERSONALIZADOS OCEAN ===== */
+        .btn-outline-yale {
+            color: var(--yale);
+            border-color: var(--yale);
+        }
+        .btn-outline-yale:hover {
+            background-color: var(--yale);
+            border-color: var(--yale);
+            color: white;
+        }
+        .btn-yale {
+            background-color: var(--yale);
+            border-color: var(--yale);
+            color: white;
+        }
+        .btn-yale:hover {
+            background-color: var(--cerulean);
+            border-color: var(--cerulean);
+            color: white;
+        }
+
+        /* ===== ADMIN LAYOUT COMPARTIDO ===== */
+        .admin-wrapper {
+            min-height: calc(100vh - 76px);
+            background: linear-gradient(135deg, rgba(10,17,40,0.02), rgba(3,64,120,0.05));
+        }
+        .admin-sidebar {
+            background: linear-gradient(180deg, var(--prussian), var(--deep-navy));
+            border-radius: 1rem;
+            padding: 1.5rem;
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+        }
+        .admin-sidebar .nav-link {
+            color: rgba(254,252,251,0.85);
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.25rem;
+            transition: all 0.2s;
+        }
+        .admin-sidebar .nav-link:hover,
+        .admin-sidebar .nav-link.active {
+            background: rgba(18,130,162,0.25);
+            color: var(--white);
+            border-left: 3px solid var(--cerulean);
+        }
+        .admin-sidebar .nav-link i {
+            width: 22px;
+            text-align: center;
+            margin-right: 0.5rem;
+        }
+        .sidebar-brand {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(18,130,162,0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* ===== ADMIN CARDS Y TABLAS ===== */
+        .card-ocean {
+            border: 1px solid rgba(3,64,120,0.1);
+            border-radius: 1rem;
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(10,17,40,0.06);
+        }
+        .table-ocean thead th {
+            background: rgba(3,64,120,0.06);
+            border-bottom: 2px solid var(--cerulean);
+            font-weight: 600;
+            color: var(--prussian);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 1rem 0.75rem;
+        }
+        .table-ocean tbody td {
+            padding: 0.85rem 0.75rem;
+            vertical-align: middle;
+            border-bottom: 1px solid rgba(3,64,120,0.08);
+        }
+        .table-ocean tbody tr:hover { background: rgba(18,130,162,0.06); }
+
+        /* Status badges */
+        .status-badge {
+            padding: 0.35em 0.75em;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .status-confirmed  { background: rgba(25,135,84,0.15);  color: #198754; }
+        .status-completed  { background: rgba(13,110,253,0.15); color: #0d6efd; }
+        .status-pending    { background: rgba(255,193,7,0.15);  color: #b58100; }
+        .status-cancelled  { background: rgba(220,53,69,0.15);  color: #dc3545; }
+        .status-available  { background: rgba(25,135,84,0.15);  color: #198754; }
+        .status-full       { background: rgba(253,126,20,0.15); color: #fd7e14; }
+        .status-closed     { background: rgba(108,117,125,0.15);color: #6c757d; }
+
+        .badge-active   { background: rgba(25,135,84,0.15);  color: #198754; padding: 0.4em 0.8em; border-radius: 2rem; font-weight: 600; font-size: 0.75rem; }
+        .badge-inactive { background: rgba(108,117,125,0.15);color: #6c757d; padding: 0.4em 0.8em; border-radius: 2rem; font-weight: 600; font-size: 0.75rem; }
+
+        @media (max-width: 991px) {
+            .admin-sidebar { position: static; margin-bottom: 2rem; }
+        }
     </style>
     @stack('styles')
 </head>

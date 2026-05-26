@@ -4,19 +4,10 @@
 
 @push('styles')
 <style>
-    .admin-wrapper { min-height: calc(100vh - 76px); background: linear-gradient(135deg, rgba(10,17,40,0.02), rgba(3,64,120,0.05)); }
-    .admin-sidebar { background: linear-gradient(180deg, var(--prussian), var(--deep-navy)); border-radius: 1rem; padding: 1.5rem; position: sticky; top: 100px; height: fit-content; }
-    .admin-sidebar .nav-link { color: rgba(254,252,251,0.85); padding: 0.75rem 1rem; border-radius: 0.5rem; margin-bottom: 0.25rem; transition: all 0.2s; }
-    .admin-sidebar .nav-link:hover, .admin-sidebar .nav-link.active { background: rgba(18,130,162,0.25); color: var(--white); border-left: 3px solid var(--cerulean); }
-    .admin-sidebar .nav-link i { width: 22px; text-align: center; margin-right: 0.5rem; }
-    .sidebar-brand { color: var(--white); font-weight: 700; font-size: 1.25rem; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(18,130,162,0.3); display: flex; align-items: center; gap: 0.5rem; }
-    
     .card-species { border: 1px solid rgba(3,64,120,0.1); border-radius: 1rem; background: var(--white); overflow: hidden; box-shadow: 0 4px 15px rgba(10,17,40,0.05); transition: transform 0.2s; }
     .card-species:hover { transform: translateY(-3px); }
     .species-img { height: 160px; object-fit: cover; width: 100%; background: #f0f4f8; }
     .species-placeholder { height: 160px; background: rgba(3,64,120,0.05); color: var(--yale); display: flex; align-items: center; justify-content: center; }
-    
-    @media (max-width: 991px) { .admin-sidebar { position: static; margin-bottom: 2rem; } }
 </style>
 @endpush
 
@@ -25,24 +16,7 @@
     <div class="container-fluid">
         <div class="row g-4">
             
-            <aside class="col-lg-3 col-xl-2">
-                <div class="admin-sidebar">
-                    <div class="sidebar-brand"><i class="bi bi-shield-lock-fill text-cerulean"></i> Admin Panel</div>
-                    <nav class="nav flex-column">
-                        <a class="nav-link" href="{{ route('admin.dashboard') }}"><i class="bi bi-speedometer2"></i> Dashboard</a>
-                        <a class="nav-link" href="{{ route('admin.exhibitions.index') }}"><i class="bi bi-water"></i> Exhibiciones</a>
-                        <a class="nav-link" href="{{ route('admin.species.index') }}"><i class="bi bi-collection"></i> Especies marinas</a>
-                        <a class="nav-link" href="{{ route('admin.bookings.index') }}"><i class="bi bi-calendar-check"></i> Reservas</a>
-                        <a class="nav-link" href="{{ route('admin.timeslots.index') }}"><i class="bi bi-clock"></i> Franjas Horarias</a>
-                        <hr class="my-3 border-secondary opacity-20">
-                        <a class="nav-link" href="{{ route('staff.validator') }}" target="_blank"><i class="bi bi-qr-code-scan"></i> Validador QR</a>
-                        <a class="nav-link" href="{{ route('home') }}" target="_blank"><i class="bi bi-eye"></i> Ver Sitio</a>
-                        <hr class="my-3 border-secondary opacity-20">
-                        <a class="nav-link text-danger" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"><i class="bi bi-box-arrow-left"></i> Cerrar Sesión</a>
-                    </nav>
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">@csrf</form>
-                </div>
-            </aside>
+            @include('admin.partials.sidebar')
 
             <main class="col-lg-9 col-xl-10">
                 
