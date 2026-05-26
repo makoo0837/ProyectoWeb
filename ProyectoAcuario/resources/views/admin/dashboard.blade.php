@@ -4,34 +4,6 @@
 
 @push('styles')
 <style>
-    /* ===== ADMIN DASHBOARD - Estilos específicos ===== */
-    .admin-sidebar {
-        background: linear-gradient(180deg, var(--prussian), var(--deep-navy));
-        min-height: calc(100vh - 76px);
-        border-right: 1px solid rgba(18, 130, 162, 0.3);
-    }
-    
-    .admin-sidebar .nav-link {
-        color: rgba(254, 252, 251, 0.85);
-        padding: 0.75rem 1.25rem;
-        border-radius: 0.5rem;
-        margin-bottom: 0.25rem;
-        transition: all 0.2s ease;
-    }
-    
-    .admin-sidebar .nav-link:hover,
-    .admin-sidebar .nav-link.active {
-        background: rgba(18, 130, 162, 0.2);
-        color: var(--white);
-        border-left: 3px solid var(--cerulean);
-    }
-    
-    .admin-sidebar .nav-link i {
-        width: 20px;
-        text-align: center;
-        margin-right: 0.5rem;
-    }
-    
     /* Stats Cards */
     .stat-card {
         border: none;
@@ -75,34 +47,6 @@
     .stat-trend.up { color: #198754; }
     .stat-trend.down { color: #dc3545; }
     
-    /* Tables */
-    .table-ocean thead th {
-        background-color: rgba(3, 64, 120, 0.05);
-        border-bottom: 2px solid var(--cerulean);
-        font-weight: 600;
-        color: var(--prussian);
-        font-size: 0.875rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-    
-    .table-ocean tbody tr {
-        transition: background-color 0.2s;
-    }
-    .table-ocean tbody tr:hover {
-        background-color: rgba(18, 130, 162, 0.05);
-    }
-    
-    .badge-status {
-        font-size: 0.75rem;
-        padding: 0.35em 0.65em;
-        font-weight: 500;
-    }
-    .badge-confirmed { background: rgba(25, 135, 84, 0.15); color: #198754; }
-    .badge-pending { background: rgba(255, 193, 7, 0.15); color: #856404; }
-    .badge-cancelled { background: rgba(220, 53, 69, 0.15); color: #dc3545; }
-    .badge-paid { background: rgba(3, 64, 120, 0.15); color: var(--yale); }
-    
     /* Progress bars */
     .progress-ocean {
         height: 8px;
@@ -138,61 +82,15 @@
         color: var(--cerulean);
     }
     
-    /* Responsive sidebar toggle */
-    @media (max-width: 991px) {
-        .admin-sidebar {
-            min-height: auto;
-            border-right: none;
-            border-bottom: 1px solid rgba(18, 130, 162, 0.3);
-            padding-bottom: 1rem;
-        }
-    }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid py-4">
+<div class="admin-wrapper py-4">
+<div class="container-fluid">
     <div class="row g-4">
         
-        <!-- Sidebar (Desktop) -->
-        <aside class="col-lg-3 col-xl-2 d-none d-lg-block">
-            <div class="admin-sidebar p-3 rounded-3">
-                <div class="d-flex align-items-center gap-2 mb-4 px-2">
-                    <i class="bi bi-shield-lock-fill text-cerulean fs-5"></i>
-                    <span class="fw-bold text-white">Panel Admin</span>
-                </div>
-                
-                <nav class="nav flex-column">
-                    <a class="nav-link active" href="{{ route('admin.dashboard') }}">
-                        <i class="bi bi-speedometer2"></i> Dashboard
-                    </a>
-                    <a class="nav-link" href="{{ route('admin.exhibitions.index') }}">
-                        <i class="bi bi-water"></i> Exhibiciones
-                    </a>
-                    <a class="nav-link" href="{{ route('admin.species.index') }}">
-                        <i class="bi bi-calendar-check"></i> Especies Marinas
-                    </a>
-                    <a class="nav-link" href="{{ route('admin.bookings.index') }}">
-                        <i class="bi bi-calendar-check"></i> Reservas
-                    </a>
-                    <a class="nav-link" href="{{ route('admin.timeslots.index') }}">
-                        <i class="bi bi-clock"></i> Franjas Horarias
-                    </a>
-                    <hr class="my-2 border-secondary opacity-25">
-                    <a class="nav-link" href="{{ route('home') }}" target="_blank">
-                        <i class="bi bi-eye"></i> Ver Sitio
-                    </a>
-                    <a class="nav-link text-danger" href="{{ route('logout') }}" 
-                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                        <i class="bi bi-box-arrow-left"></i> Cerrar Sesión
-                    </a>
-                </nav>
-                
-                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                    @csrf
-                </form>
-            </div>
-        </aside>
+        @include('admin.partials.sidebar')
 
         <!-- Main Content -->
         <main class="col-lg-9 col-xl-10">
@@ -448,11 +346,11 @@
         </main>
     </div>
 </div>
+</div>
 @endsection
 
 @push('scripts')
 <script>
-    // Highlight active nav link based on current route
     document.addEventListener('DOMContentLoaded', function() {
         const currentPath = window.location.pathname;
         document.querySelectorAll('.admin-sidebar .nav-link').forEach(link => {

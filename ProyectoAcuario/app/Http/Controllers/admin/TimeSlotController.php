@@ -114,25 +114,36 @@ class TimeSlotController extends Controller
     {
         $validated = $request->validate([
             'exhibition_id' => 'required|exists:exhibitions,id',
-            'date_from' => 'required|date|after_or_equal:today',
-            'date_to' => 'required|date|after_or_equal:date_from',
-            'time_slots' => 'required|array|min:1',
-            'time_slots.*.start' => 'required',
-            'time_slots.*.end' => 'required',
+            'date_from'     => 'required|date|after_or_equal:today',
+            'date_to'       => 'required|date|after_or_equal:date_from',
+            'time_start'    => 'required',
+            'time_end'      => 'required|after:time_start',
+            'interval'      => 'required|integer|min:15|max:480',
         ]);
 
         $exhibition = Exhibition::findOrFail($validated['exhibition_id']);
+
+        // Construir slots del día desde start, end e interval
+        $cursor   = \Carbon\Carbon::createFromTimeString($validated['time_start']);
+        $dayEnd   = \Carbon\Carbon::createFromTimeString($validated['time_end']);
+        $interval = (int) $validated['interval'];
+
+        $slots = [];
+        while ($cursor->copy()->addMinutes($interval)->lte($dayEnd)) {
+            $slotEnd = $cursor->copy()->addMinutes($interval);
+            $slots[] = ['start' => $cursor->format('H:i:s'), 'end' => $slotEnd->format('H:i:s')];
+            $cursor->addMinutes($interval);
+        }
+
+        if (empty($slots)) {
+            return back()->withErrors(['time_start' => 'El rango horario no permite generar ninguna franja con ese intervalo.']);
+        }
+
         $generated = 0;
-        $skipped = 0;
+        $skipped   = 0;
 
-        $dates = \Carbon\CarbonPeriod::create(
-            $validated['date_from'], 
-            $validated['date_to']
-        );
-
-        foreach ($dates as $date) {
-            foreach ($validated['time_slots'] as $slot) {
-                // Verificar si ya existe
+        foreach (\Carbon\CarbonPeriod::create($validated['date_from'], $validated['date_to']) as $date) {
+            foreach ($slots as $slot) {
                 $exists = TimeSlot::where('exhibition_id', $exhibition->id)
                     ->where('date', $date->toDateString())
                     ->where('time_start', $slot['start'])
@@ -141,11 +152,11 @@ class TimeSlotController extends Controller
                 if (!$exists) {
                     TimeSlot::create([
                         'exhibition_id' => $exhibition->id,
-                        'date' => $date->toDateString(),
-                        'time_start' => $slot['start'],
-                        'time_end' => $slot['end'],
-                        'tickets_sold' => 0,
-                        'status' => 'available',
+                        'date'          => $date->toDateString(),
+                        'time_start'    => $slot['start'],
+                        'time_end'      => $slot['end'],
+                        'tickets_sold'  => 0,
+                        'status'        => 'available',
                     ]);
                     $generated++;
                 } else {
@@ -155,7 +166,7 @@ class TimeSlotController extends Controller
         }
 
         return redirect()->route('admin.timeslots.index')
-            ->with('success', "Se generaron {$generated} franjas horarias ({$skipped} omitidas por duplicadas)");
+            ->with('success', "Se generaron {$generated} franjas horarias ({$skipped} omitidas por duplicadas).");
     }
 
     /**
