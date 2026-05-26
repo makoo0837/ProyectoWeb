@@ -189,38 +189,19 @@
     </div>
 </section>
 
-{{-- EQUIPO --}}
-<section class="py-5 bg-white">
-    <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold text-prussian">Nuestro Equipo</h2>
-            <p class="text-muted">Las personas detrás de Acuario Kaiyo</p>
-        </div>
-        <div class="row g-4 justify-content-center">
-            @foreach([
-                ['name' => 'Dra. Laura Mendoza',   'role' => 'Directora Científica',     'initial' => 'L'],
-                ['name' => 'Biol. Carlos Ruiz',    'role' => 'Curador de Exhibiciones',  'initial' => 'C'],
-                ['name' => 'Ing. Sofía Torres',    'role' => 'Directora de Operaciones', 'initial' => 'S'],
-                ['name' => 'Dr. Martín Ávila',     'role' => 'Veterinario Jefe',         'initial' => 'M'],
-            ] as $member)
-                <div class="col-6 col-md-3 text-center team-card">
-                    <div class="avatar-placeholder mx-auto mb-3">{{ $member['initial'] }}</div>
-                    <h6 class="fw-bold text-prussian mb-0">{{ $member['name'] }}</h6>
-                    <small class="text-muted">{{ $member['role'] }}</small>
-                </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
 {{-- CTA --}}
 <section class="py-5" style="background:linear-gradient(135deg,var(--prussian),var(--deep-navy));">
     <div class="container text-center text-white">
         <h3 class="fw-bold mb-3">¿Listo para sumergirte en el océano?</h3>
-        <p class="mb-4 opacity-85">Reserva tu visita y vive la experiencia Kaiyo</p>
-        <a href="{{ route('exhibitions.index') }}" class="btn btn-lg btn-accent px-5">
-            <i class="bi bi-calendar-check me-2"></i>Reservar visita
-        </a>
+        <p class="mb-4 opacity-85">Reserva tu visita o aprende más sobre las especies que habitan nuestros tanques</p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center">
+            <a href="{{ route('exhibitions.index') }}" class="btn btn-lg btn-accent px-5">
+                <i class="bi bi-calendar-check me-2"></i>Reservar visita
+            </a>
+            <a href="{{ route('ocean-learn') }}" class="btn btn-lg btn-outline-light px-5">
+                <i class="bi bi-water me-2"></i>Aprende sobre el océano
+            </a>
+        </div>
     </div>
 </section>
 

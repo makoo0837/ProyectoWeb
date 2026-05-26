@@ -299,7 +299,7 @@
                             </li>
                         </ul>
                     </li>
-                    <li class="nav-item"><a class="nav-link" href="#exhibiciones">Aprende sobre el oceano</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('ocean-learn') }}">Aprende sobre el océano</a></li>
                    
                     @auth
                         @if(auth()->user()->isAdmin())
