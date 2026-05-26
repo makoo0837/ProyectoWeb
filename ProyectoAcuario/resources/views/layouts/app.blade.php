@@ -272,11 +272,31 @@
                         <a class="nav-link dropdown-toggle" href="{{ route('about') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Sobre Acuario
                         </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('about') }}">Nuestra mision</a></li>
-                            <li><a class="dropdown-item" href="#">Conoce nuestras exhibiciones</a></li>
-                            <li><a class="dropdown-item" href="#">Informacion para visitantes</a></li>
-                            <li><a class="dropdown-item" href="#">Preguntas Frecuentes</a></li>
+                        <ul class="dropdown-menu shadow border-0" style="border-radius:.75rem; min-width:220px;">
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2 py-2"
+                                   href="{{ route('about') }}">
+                                    <i class="bi bi-bullseye text-yale"></i> Nuestra Misión
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2 py-2"
+                                   href="{{ route('exhibitions.index') }}">
+                                    <i class="bi bi-water text-cerulean"></i> Conoce nuestras exhibiciones
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2 py-2"
+                                   href="{{ route('visitor-info') }}">
+                                    <i class="bi bi-info-circle text-yale"></i> Información para visitantes
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2 py-2"
+                                   href="{{ route('faq') }}">
+                                    <i class="bi bi-question-circle text-cerulean"></i> Preguntas Frecuentes
+                                </a>
+                            </li>
                         </ul>
                     </li>
                     <li class="nav-item"><a class="nav-link" href="#exhibiciones">Aprende sobre el oceano</a></li>
