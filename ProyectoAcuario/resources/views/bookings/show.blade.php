@@ -238,23 +238,29 @@
                 </div>
                 
                 <div class="ticket-qr">
-                    <!-- QR Code (placeholder o generado) -->
                     @if($ticket->qr_code)
-                        {{-- Opción A: Usar API pública de QR (sin librerías) --}}
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data={{ urlencode($ticket->qr_code) }}" 
-                             alt="QR Code" 
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data={{ urlencode($ticket->qr_code) }}"
+                             alt="QR Code"
                              class="img-fluid">
-                        {{-- Opción B: Si usas simplesoftwareio/simple-qrcode:
-                        {!! QrCode::size(120)->generate($ticket->qr_code) !!} 
-                        --}}
                     @else
                         <div class="qr-placeholder">
                             <i class="bi bi-qr-code"></i>
                         </div>
                     @endif
-                    <small class="text-muted d-block mt-2" style="font-size: 0.7rem;">
-                        {{ Str::limit($ticket->qr_code, 12) }}...
-                    </small>
+
+                    {{-- Código de admisión completo --}}
+                    <div class="mt-2 text-center" style="max-width: 140px;">
+                        <small class="text-muted d-block mb-1" style="font-size:0.65rem; text-transform:uppercase; letter-spacing:.5px;">
+                            Código de admisión
+                        </small>
+                        <code class="d-block text-break"
+                              style="font-size:0.6rem; background:rgba(3,64,120,0.06); padding:4px 6px; border-radius:4px; cursor:pointer; word-break:break-all;"
+                              title="Clic para copiar"
+                              onclick="copyCode(this, '{{ $ticket->qr_code }}')">
+                            {{ $ticket->qr_code }}
+                        </code>
+                        <small class="text-muted copy-hint" style="font-size:0.6rem;">Clic para copiar</small>
+                    </div>
                 </div>
             </div>
             
@@ -334,10 +340,15 @@
 
 @push('scripts')
 <script>
-    // Auto-print opcional (descomentar si quieres que se imprima automáticamente)
-    // window.addEventListener('load', function() {
-    //     setTimeout(() => window.print(), 1000);
-    // });
+    function copyCode(el, code) {
+        navigator.clipboard.writeText(code).then(() => {
+            const hint = el.nextElementSibling;
+            const orig = hint.textContent;
+            hint.textContent = '¡Copiado!';
+            hint.style.color = '#198754';
+            setTimeout(() => { hint.textContent = orig; hint.style.color = ''; }, 2000);
+        });
+    }
     
     // Copiar código de reserva al portapapeles
     document.querySelector('.booking-code')?.addEventListener('click', function() {

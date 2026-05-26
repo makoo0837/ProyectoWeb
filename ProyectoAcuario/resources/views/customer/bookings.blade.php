@@ -227,20 +227,31 @@
                                 <div class="col-md-4 text-center">
                                     <div class="mb-2">
                                         @if($ticket->qr_code)
-                                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data={{ urlencode($ticket->qr_code) }}" 
-                                                 alt="QR" 
+                                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data={{ urlencode($ticket->qr_code) }}"
+                                                 alt="QR"
                                                  class="img-fluid rounded"
                                                  style="max-width: 120px;">
                                         @else
-                                            <div class="bg-light rounded d-flex align-items-center justify-content-center" 
+                                            <div class="bg-light rounded d-flex align-items-center justify-content-center"
                                                  style="width: 120px; height: 120px;">
                                                 <i class="bi bi-qr-code fs-1 text-muted"></i>
                                             </div>
                                         @endif
                                     </div>
-                                    <small class="text-muted d-block">
-                                        {{ Str::limit($ticket->qr_code, 12) }}...
-                                    </small>
+
+                                    {{-- Código de admisión completo --}}
+                                    <div class="text-center">
+                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem; text-transform:uppercase; letter-spacing:.5px;">
+                                            Código de admisión
+                                        </small>
+                                        <code class="d-block text-break"
+                                              style="font-size:0.6rem; background:rgba(3,64,120,0.06); padding:4px 6px; border-radius:4px; cursor:pointer; word-break:break-all; max-width:130px; margin:0 auto;"
+                                              title="Clic para copiar"
+                                              onclick="copyCode(this, '{{ $ticket->qr_code }}')">
+                                            {{ $ticket->qr_code }}
+                                        </code>
+                                        <small class="text-muted copy-hint" style="font-size:0.6rem;">Clic para copiar</small>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -290,4 +301,18 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    function copyCode(el, code) {
+        navigator.clipboard.writeText(code).then(() => {
+            const hint = el.nextElementSibling;
+            const orig = hint.textContent;
+            hint.textContent = '¡Copiado!';
+            hint.style.color = '#198754';
+            setTimeout(() => { hint.textContent = orig; hint.style.color = ''; }, 2000);
+        });
+    }
+</script>
+@endpush
 
