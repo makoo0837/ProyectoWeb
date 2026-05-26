@@ -295,10 +295,32 @@
                                 </a>
                             </li>
                         @else
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('customer.bookings') }}">
-                                    <i class="bi bi-calendar-check me-1"></i>Mis Reservas
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center gap-1"
+                                   href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="d-flex align-items-center justify-content-center rounded-circle bg-cerulean text-white fw-bold"
+                                          style="width:28px;height:28px;font-size:0.8rem;">
+                                        {{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
+                                    </span>
+                                    {{ Str::words(auth()->user()->name, 1, '') }}
                                 </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="border-radius:.75rem; min-width:190px;">
+                                    <li class="px-3 pt-2 pb-1">
+                                        <small class="text-muted" style="font-size:.7rem;">CUENTA</small>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center gap-2 py-2"
+                                           href="{{ route('customer.profile') }}">
+                                            <i class="bi bi-person-circle text-yale"></i> Mi Perfil
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center gap-2 py-2"
+                                           href="{{ route('customer.bookings') }}">
+                                            <i class="bi bi-calendar-check text-yale"></i> Mis Reservas
+                                        </a>
+                                    </li>
+                                </ul>
                             </li>
                         @endif
                         

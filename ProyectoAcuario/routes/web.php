@@ -115,10 +115,10 @@ Route::post('/register', function (\Illuminate\Http\Request $request) {
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'role:customer'])->prefix('customer')->name('customer.')->group(function () {
-    // Mis Reservas
     Route::get('/bookings', [CustomerController::class, 'bookings'])->name('bookings');
-    // Cancelar reserva
     Route::post('/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');
+    Route::get('/profile', [CustomerController::class, 'profile'])->name('profile');
+    Route::put('/profile', [CustomerController::class, 'updateProfile'])->name('profile.update');
 });
 /*
 |--------------------------------------------------------------------------
