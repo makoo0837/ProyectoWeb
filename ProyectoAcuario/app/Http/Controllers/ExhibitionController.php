@@ -21,13 +21,16 @@ class ExhibitionController extends Controller
     }
 
     /**
-     * Muestra el detalle de una exhibición (Tanque de Tiburones, etc.)
+     * Muestra el detalle público de una exhibición con formulario de reserva.
      */
-    public function show(Exhibition $exhibition)
-{
-    // Cargar relaciones para mostrar estadísticas
-    $exhibition->load(['timeSlots', 'species', 'reviews']);
-    
-    return view('admin.exhibitions.show', compact('exhibition'));
-}
+    public function show(string $slug)
+    {
+        $exhibition = Exhibition::where('slug', $slug)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        $exhibition->load('species');
+
+        return view('exhibitions.show', compact('exhibition'));
+    }
 }

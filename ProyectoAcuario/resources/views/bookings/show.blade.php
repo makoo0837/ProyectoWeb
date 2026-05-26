@@ -304,9 +304,15 @@
             <i class="bi bi-house me-2"></i>Volver al Inicio
         </a>
         @auth
-            <a href="{{ route('dashboard') }}" class="btn btn-outline-secondary">
-                <i class="bi bi-grid me-2"></i>Mi Panel
-            </a>
+            @if(auth()->user()->role === 'customer')
+                <a href="{{ route('customer.bookings') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-grid me-2"></i>Mis Reservas
+                </a>
+            @elseif(auth()->user()->role === 'admin')
+                <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-grid me-2"></i>Panel Admin
+                </a>
+            @endif
         @endauth
     </div>
 

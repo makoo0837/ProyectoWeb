@@ -146,6 +146,22 @@
             <p class="text-muted mb-0">Consulta y gestiona tus reservas de visitas al acuario</p>
         </div>
 
+        @if(session('success'))
+            <div class="alert alert-dismissible border-0 shadow-sm mb-4"
+                 style="background:rgba(25,135,84,0.1); border-left:4px solid #198754 !important;">
+                <i class="bi bi-check-circle-fill me-2 text-success"></i> {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="alert alert-dismissible border-0 shadow-sm mb-4"
+                 style="background:rgba(220,53,69,0.1); border-left:4px solid #dc3545 !important;">
+                <i class="bi bi-exclamation-triangle-fill me-2 text-danger"></i> {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+
         <!-- Reservas -->
         @forelse($bookings as $booking)
             <div class="booking-card">
@@ -235,19 +251,19 @@
                         <button onclick="window.print()" class="btn btn-qr">
                             <i class="bi bi-printer me-2"></i>Imprimir Entradas
                         </button>
-                        
-                        @if($booking->status === 'confirmed')
-                            <a href="{{ route('bookings.show', $booking) }}" class="btn btn-outline-yale">
-                                <i class="bi bi-eye me-2"></i>Ver Detalles
-                            </a>
-                        @endif
-                        
-                        @if($booking->status === 'pending' || $booking->status === 'confirmed')
-                            <button class="btn btn-outline-danger" 
-                                    onclick="confirmCancel({{ $booking->id }})"
-                                    {{ $booking->canBeCancelled() ? '' : 'disabled' }}>
-                                <i class="bi bi-x-circle me-2"></i>Cancelar Reserva
-                            </button>
+
+                        <a href="{{ route('bookings.show', $booking) }}" class="btn btn-outline-yale">
+                            <i class="bi bi-eye me-2"></i>Ver Detalles
+                        </a>
+
+                        @if($booking->canBeCancelled())
+                            <form action="{{ route('customer.bookings.cancel', $booking) }}" method="POST"
+                                  onsubmit="return confirm('¿Cancelar la reserva {{ $booking->booking_code }}? Esta acción no se puede deshacer.');">
+                                @csrf
+                                <button type="submit" class="btn btn-outline-danger">
+                                    <i class="bi bi-x-circle me-2"></i>Cancelar Reserva
+                                </button>
+                            </form>
                         @endif
                     </div>
                 </div>
@@ -275,22 +291,3 @@
 </div>
 @endsection
 
-@push('scripts')
-<script>
-    // Confirmar cancelación de reserva
-    function confirmCancel(bookingId) {
-        if (confirm('¿Estás seguro de que deseas cancelar esta reserva?\n\nEsta acción no se puede deshacer.')) {
-            // Aquí podrías implementar la cancelación vía AJAX
-            // o redirigir a una ruta de cancelación
-            alert('Función de cancelación en desarrollo');
-            // window.location.href = `/bookings/${bookingId}/cancel`;
-        }
-    }
-    
-    // Auto-print si viene de una confirmación
-    @if(session('success'))
-        // Opcional: auto-imprimir después de confirmar
-        // setTimeout(() => window.print(), 1000);
-    @endif
-</script>
-@endpush

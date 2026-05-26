@@ -8,6 +8,7 @@ use App\Http\Controllers\TimeslotController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SpeciesController;
+use App\Http\Controllers\CustomerController;
 
 // Admin Controllers
 use App\Http\Controllers\admin\DashboardController;
@@ -115,14 +116,9 @@ Route::post('/register', function (\Illuminate\Http\Request $request) {
 */
 Route::middleware(['auth', 'role:customer'])->prefix('customer')->name('customer.')->group(function () {
     // Mis Reservas
-    Route::get('/bookings', function (\Illuminate\Http\Request $request) {
-        $bookings = \App\Models\Booking::where('user_id', $request->user()->id)
-            ->with(['tickets.timeSlot.exhibition'])
-            ->latest()
-            ->paginate(10);
-        
-        return view('customer.bookings', compact('bookings'));
-    })->name('bookings');
+    Route::get('/bookings', [CustomerController::class, 'bookings'])->name('bookings');
+    // Cancelar reserva
+    Route::post('/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');
 });
 /*
 |--------------------------------------------------------------------------
