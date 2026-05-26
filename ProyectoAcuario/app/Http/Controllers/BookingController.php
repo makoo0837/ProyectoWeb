@@ -34,8 +34,9 @@ class BookingController extends Controller
         }
 
         // Usamos transacción para evitar que dos personas compren el último cupo al mismo tiempo
-        return DB::transaction(function () use ($validated) {
-            
+        try {
+            return DB::transaction(function () use ($validated) {
+
             // 1. Bloquear el TimeSlot para lectura/escritura (Pessimistic Locking)
             $timeSlot = TimeSlot::where('id', $validated['time_slot_id'])->lockForUpdate()->firstOrFail();
             $exhibition = $timeSlot->exhibition;
@@ -111,7 +112,10 @@ class BookingController extends Controller
             // 7. Redirigir a la vista de confirmación
             return redirect()->route('bookings.show', $booking)
                              ->with('success', '¡Compra exitosa! Aquí están tus entradas.');
-        });
+            });
+        } catch (\Exception $e) {
+            return back()->withErrors(['quantity' => $e->getMessage()])->withInput();
+        }
     }
 
     /**

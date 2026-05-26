@@ -110,8 +110,8 @@ class SpeciesController extends Controller
         $species = Species::findOrFail($id);
 
         // Eliminar su foto del almacenamiento antes de borrar el registro
-        if ($species->image_path) {
-            Storage::disk('public')->delete($species->image_path);
+        if ($species->image) {
+            Storage::disk('public')->delete($species->image);
         }
 
         $species->delete();
