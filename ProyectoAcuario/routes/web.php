@@ -42,6 +42,8 @@ Route::get('/species/{id}', [SpeciesController::class, 'show'])->name('species.s
 
 // Rutas informativas
 Route::view('/about', 'pages.about')->name('about');
+Route::view('/visitor-info', 'pages.visitor-info')->name('visitor-info');
+Route::view('/faq', 'pages.faq')->name('faq');
 
 /*
 |--------------------------------------------------------------------------
