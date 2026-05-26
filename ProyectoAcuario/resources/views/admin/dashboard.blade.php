@@ -123,11 +123,9 @@
                                 <i class="bi bi-calendar-check"></i>
                             </div>
                             <div>
-                                <div class="stat-value">{{ $stats['bookings_today'] ?? 0 }}</div>
+                                <div class="stat-value">{{ $stats['bookings_today'] }}</div>
                                 <div class="stat-label">Reservas hoy</div>
-                                <small class="stat-trend up">
-                                    <i class="bi bi-arrow-up"></i> +12% vs ayer
-                                </small>
+                                @include('admin.partials.trend', ['trend' => $stats['trend_bookings']])
                             </div>
                         </div>
                     </div>
@@ -141,11 +139,9 @@
                                 <i class="bi bi-ticket-perforated"></i>
                             </div>
                             <div>
-                                <div class="stat-value">{{ $stats['tickets_sold_today'] ?? 0 }}</div>
+                                <div class="stat-value">{{ $stats['tickets_sold_today'] }}</div>
                                 <div class="stat-label">Tickets hoy</div>
-                                <small class="stat-trend up">
-                                    <i class="bi bi-arrow-up"></i> +8% vs ayer
-                                </small>
+                                @include('admin.partials.trend', ['trend' => $stats['trend_tickets']])
                             </div>
                         </div>
                     </div>
@@ -159,11 +155,9 @@
                                 <i class="bi bi-currency-dollar"></i>
                             </div>
                             <div>
-                                <div class="stat-value">${{ number_format($stats['revenue_today'] ?? 0, 2) }}</div>
+                                <div class="stat-value">${{ number_format($stats['revenue_today'], 2) }}</div>
                                 <div class="stat-label">Ingresos hoy</div>
-                                <small class="stat-trend up">
-                                    <i class="bi bi-arrow-up"></i> +15% vs ayer
-                                </small>
+                                @include('admin.partials.trend', ['trend' => $stats['trend_revenue']])
                             </div>
                         </div>
                     </div>
@@ -177,11 +171,9 @@
                                 <i class="bi bi-people"></i>
                             </div>
                             <div>
-                                <div class="stat-value">{{ $stats['visitors_today'] ?? 0 }}</div>
+                                <div class="stat-value">{{ $stats['visitors_today'] }}</div>
                                 <div class="stat-label">Visitantes hoy</div>
-                                <small class="stat-trend down">
-                                    <i class="bi bi-arrow-down"></i> -3% vs ayer
-                                </small>
+                                @include('admin.partials.trend', ['trend' => $stats['trend_visitors']])
                             </div>
                         </div>
                     </div>
