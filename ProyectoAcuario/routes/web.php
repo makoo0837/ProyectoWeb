@@ -16,6 +16,7 @@ use App\Http\Controllers\admin\DashboardController;
 use App\Http\Controllers\admin\ExhibitionController as AdminExhibitionController;
 use App\Http\Controllers\admin\BookingController as AdminBookingController;
 use App\Http\Controllers\admin\TimeSlotController as AdminTimeSlotController;
+use App\Http\Controllers\admin\ReportController;
 
 /*
 |--------------------------------------------------------------------------
@@ -163,6 +164,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Reportes
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports/download', [ReportController::class, 'downloadCsv'])->name('reports.download');
     
     // CRUD de Exhibiciones (Admin)
     Route::resource('exhibitions', AdminExhibitionController::class);
