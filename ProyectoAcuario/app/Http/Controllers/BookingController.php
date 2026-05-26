@@ -123,11 +123,37 @@ class BookingController extends Controller
      */
     public function show(Booking $booking)
     {
-        // Seguridad: Solo el dueño puede ver o un admin
-        // if ($booking->user_id && $booking->user_id !== auth()->id()) abort(403);
-        
-        $booking->load('tickets'); // Cargar los tickets para mostrar los QR
+        $booking->load('tickets.timeSlot.exhibition');
 
         return view('bookings.show', compact('booking'));
+    }
+
+    /**
+     * Cancela una reserva propia del usuario autenticado.
+     */
+    public function cancel(Booking $booking)
+    {
+        abort_if($booking->user_id !== auth()->id(), 403);
+
+        if (!$booking->canBeCancelled()) {
+            return back()->with('error', 'Esta reserva no puede cancelarse porque ya fue completada o está cancelada.');
+        }
+
+        DB::transaction(function () use ($booking) {
+            $booking->load('tickets.timeSlot');
+
+            foreach ($booking->tickets->groupBy('time_slot_id') as $slotId => $slotTickets) {
+                $slot = $slotTickets->first()->timeSlot;
+                $slot->decrement('tickets_sold', $slotTickets->count());
+                if ($slot->status === 'full') {
+                    $slot->update(['status' => 'available']);
+                }
+            }
+
+            $booking->update(['status' => 'cancelled']);
+        });
+
+        return redirect()->route('customer.bookings')
+            ->with('success', "Reserva {$booking->booking_code} cancelada correctamente.");
     }
 }

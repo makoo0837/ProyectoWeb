@@ -109,11 +109,20 @@
                     <h5 class="mb-0"><i class="bi bi-calendar-check me-2"></i>Reservar Visita</h5>
                 </div>
                 <div class="card-body">
+
+                    @if($errors->any())
+                        <div class="alert alert-danger border-0 small mb-3"
+                             style="background:rgba(220,53,69,0.1); border-left:4px solid #dc3545 !important;">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                            {{ $errors->first() }}
+                        </div>
+                    @endif
+
                     <form action="{{ route('bookings.store') }}" method="POST" id="bookingForm">
                         @csrf
-                        
+
                         <!-- Time Slot ID (se llena con JS) -->
-                        <input type="hidden" name="time_slot_id" id="time_slot_id">
+                        <input type="hidden" name="time_slot_id" id="time_slot_id" value="{{ old('time_slot_id') }}">
 
                         <!-- Selección de Fecha -->
                         <div class="mb-4">
@@ -172,13 +181,19 @@
                             <small class="text-muted d-block mb-3">${{ number_format($exhibition->price_senior, 2) }} c/u</small>
                         </div>
 
-                        <!-- Datos del Visitante (para invitados) -->
+                        <!-- Datos del Visitante -->
                         <div id="visitor_data" style="display: none;">
                             <hr>
                             <label class="form-label fw-semibold">4. Tus datos</label>
-                            <input type="text" name="visitor_name" class="form-control mb-2" placeholder="Nombre completo *" required>
-                            <input type="email" name="visitor_email" class="form-control mb-2" placeholder="Correo electrónico *" required>
-                            <input type="tel" name="visitor_phone" class="form-control mb-3" placeholder="Teléfono (opcional)">
+                            <input type="text" name="visitor_name" class="form-control mb-2"
+                                   placeholder="Nombre completo *"
+                                   value="{{ old('visitor_name', auth()->user()?->name) }}" required>
+                            <input type="email" name="visitor_email" class="form-control mb-2"
+                                   placeholder="Correo electrónico *"
+                                   value="{{ old('visitor_email', auth()->user()?->email) }}" required>
+                            <input type="tel" name="visitor_phone" class="form-control mb-3"
+                                   placeholder="Teléfono (opcional)"
+                                   value="{{ old('visitor_phone') }}">
                         </div>
 
                         <!-- Total y Botón -->
@@ -262,10 +277,11 @@
 
         fetch(`/exhibitions/${slug}/timeslots?date=${date}`)
             .then(res => res.json())
-            .then(slots => {
+            .then(data => {
                 document.getElementById('loading_slots').classList.add('d-none');
                 const container = document.getElementById('time_slots_list');
-                
+                const slots = data.slots ?? [];
+
                 if (slots.length === 0) {
                     container.innerHTML = '<p class="text-muted small">No hay horarios disponibles para esta fecha.</p>';
                     return;
