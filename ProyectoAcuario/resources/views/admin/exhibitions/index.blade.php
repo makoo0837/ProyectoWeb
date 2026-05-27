@@ -36,6 +36,39 @@
                     </div>
                 @endif
 
+                {{-- Filtros --}}
+                <div class="card card-ocean mb-3">
+                    <div class="card-body py-3">
+                        <form method="GET" action="{{ route('admin.exhibitions.index') }}" class="row g-2 align-items-end">
+                            <div class="col-sm-5 col-lg-5">
+                                <input type="text" name="search" value="{{ request('search') }}"
+                                       placeholder="Buscar por nombre..."
+                                       class="form-control form-control-sm">
+                            </div>
+                            <div class="col-sm-3 col-lg-3">
+                                <select name="active" class="form-select form-select-sm">
+                                    <option value="">Todas</option>
+                                    <option value="1" {{ request('active') === '1' ? 'selected' : '' }}>Activas</option>
+                                    <option value="0" {{ request('active') === '0' ? 'selected' : '' }}>Inactivas</option>
+                                </select>
+                            </div>
+                            <div class="col-auto d-flex gap-2">
+                                <button type="submit" class="btn btn-yale btn-sm px-3">
+                                    <i class="bi bi-search me-1"></i>Filtrar
+                                </button>
+                                @if(request()->hasAny(['search','active']))
+                                    <a href="{{ route('admin.exhibitions.index') }}" class="btn btn-outline-secondary btn-sm">
+                                        <i class="bi bi-x-lg"></i>
+                                    </a>
+                                @endif
+                            </div>
+                            <div class="col-auto ms-auto">
+                                <small class="text-muted">{{ $exhibitions->total() }} exhibición(es)</small>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
                 <div class="card card-ocean">
                     <div class="card-body p-0">
                         <div class="table-responsive">

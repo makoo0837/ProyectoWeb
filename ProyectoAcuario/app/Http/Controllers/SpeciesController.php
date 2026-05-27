@@ -30,10 +30,28 @@ class SpeciesController extends Controller
     // ==========================================
 
     // Listado exclusivo para el administrador
-    public function adminIndex()
+    public function adminIndex(Request $request)
     {
-        $species = Species::with('exhibition')->orderBy('common_name')->paginate(15);
-        return view('admin.species.index', compact('species'));
+        $query = Species::with('exhibition');
+
+        if ($request->filled('search')) {
+            $query->where(function ($q) use ($request) {
+                $q->where('common_name', 'like', '%' . $request->search . '%')
+                  ->orWhere('scientific_name', 'like', '%' . $request->search . '%');
+            });
+        }
+        if ($request->filled('exhibition_id')) {
+            $query->where('exhibition_id', $request->exhibition_id);
+        }
+        if ($request->filled('status')) {
+            $query->where('conservation_status', $request->status);
+        }
+
+        $species      = $query->orderBy('common_name')->paginate(15)->withQueryString();
+        $exhibitions  = Exhibition::orderBy('name')->get();
+        $statuses     = Species::select('conservation_status')->distinct()->whereNotNull('conservation_status')->orderBy('conservation_status')->pluck('conservation_status');
+
+        return view('admin.species.index', compact('species', 'exhibitions', 'statuses'));
     }
 
     // Formulario de creación
