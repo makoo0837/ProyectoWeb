@@ -145,11 +145,9 @@
                 </a>
             </div>
             <div class="col-lg-6">
-                <div class="rounded-3 overflow-hidden shadow-sm" style="height:340px; background:linear-gradient(135deg,var(--prussian),var(--yale)); display:flex; align-items:center; justify-content:center;">
-                    <div class="text-center text-white opacity-50">
-                        <i class="bi bi-image display-1"></i>
-                        <p class="mt-2 small">Foto histórica del acuario</p>
-                    </div>
+                <div class="rounded-3 overflow-hidden shadow-sm" style="height:340px;">
+                    <img src="{{ asset('old-aquarium.png') }}" alt="Foto histórica del acuario"
+                         style="width:100%; height:100%; object-fit:cover;">
                 </div>
             </div>
         </div>
