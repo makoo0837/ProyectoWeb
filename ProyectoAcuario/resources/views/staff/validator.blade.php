@@ -348,11 +348,11 @@
         resetSection.classList.add('d-none');
         
         if (data.valid) {
-            // ✅ Ticket VÁLIDO
+            // Ticket VÁLIDO
             scannerArea.classList.add('success');
             resultCard.className = 'result-card result-valid show';
             document.getElementById('resultIcon').className = 'bi bi-check-circle-fill fs-1 text-success';
-            document.getElementById('resultTitle').textContent = '✅ ' + data.message;
+            document.getElementById('resultTitle').textContent = data.message;
             document.getElementById('resultMessage').textContent = 'Acceso permitido al visitante';
             
             // Mostrar información del ticket
@@ -373,18 +373,18 @@
             playSound('success');
             
         } else {
-            // ❌ Ticket INVÁLIDO o YA USADO
+            // Ticket INVÁLIDO o YA USADO
             scannerArea.classList.add('error');
             const isUsed = data.message.includes('YA FUE USADO') || data.message.includes('ya usado');
             
             if (isUsed) {
                 resultCard.className = 'result-card result-warning show';
                 document.getElementById('resultIcon').className = 'bi bi-exclamation-triangle-fill fs-1 text-warning';
-                document.getElementById('resultTitle').textContent = '⚠️ Ticket Ya Usado';
+                document.getElementById('resultTitle').textContent = 'Ticket Ya Usado';
             } else {
                 resultCard.className = 'result-card result-invalid show';
                 document.getElementById('resultIcon').className = 'bi bi-x-circle-fill fs-1 text-danger';
-                document.getElementById('resultTitle').textContent = '❌ Ticket Inválido';
+                document.getElementById('resultTitle').textContent = 'Ticket Inválido';
             }
             
             document.getElementById('resultMessage').textContent = data.message;

@@ -32,9 +32,9 @@
                         <div class="mb-4">
                             <label for="status" class="form-label fw-bold">Estado del Pago / Reserva</label>
                             <select class="form-select" id="status" name="status" required>
-                                <option value="pending" {{ $booking->status === 'pending' ? 'selected' : '' }}>⏳ Pendiente de Pago</option>
-                                <option value="paid" {{ $booking->status === 'paid' || $booking->status === 'completed' ? 'selected' : '' }}>🟢 Completado / Pagado</option>
-                                <option value="cancelled" {{ $booking->status === 'cancelled' ? 'selected' : '' }}>🔴 Cancelado / Reembolsado</option>
+                                <option value="pending" {{ $booking->status === 'pending' ? 'selected' : '' }}>Pendiente de Pago</option>
+                                <option value="paid" {{ $booking->status === 'paid' || $booking->status === 'completed' ? 'selected' : '' }}>Completado / Pagado</option>
+                                <option value="cancelled" {{ $booking->status === 'cancelled' ? 'selected' : '' }}>Cancelado / Reembolsado</option>
                             </select>
                         </div>
 

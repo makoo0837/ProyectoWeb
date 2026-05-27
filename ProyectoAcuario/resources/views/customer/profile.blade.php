@@ -416,10 +416,10 @@
         const msg        = document.getElementById('matchMsg');
         if (!confirmPwd) { msg.textContent = ''; return; }
         if (newPwd === confirmPwd) {
-            msg.textContent = '✓ Las contraseñas coinciden';
+            msg.textContent = 'Las contraseñas coinciden';
             msg.style.color = '#198754';
         } else {
-            msg.textContent = '✗ Las contraseñas no coinciden';
+            msg.textContent = 'Las contraseñas no coinciden';
             msg.style.color = '#dc3545';
         }
     }

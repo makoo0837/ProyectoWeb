@@ -50,13 +50,13 @@
         margin-bottom: .5rem;
     }
     .tip-pill i { color: var(--cerulean); flex-shrink: 0; margin-top: 2px; }
-    .map-placeholder {
-        height: 260px;
-        background: linear-gradient(135deg, rgba(10,17,40,.05), rgba(3,64,120,.1));
+    .map-wrapper {
         border-radius: .75rem;
-        display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
         border: 1px solid rgba(3,64,120,.15);
+        height: 260px;
     }
+    .map-wrapper iframe { width: 100%; height: 100%; border: 0; display: block; }
     .contact-item {
         display: flex; align-items: center; gap: 1rem;
         padding: .75rem 0; border-bottom: 1px solid rgba(3,64,120,.07);
@@ -166,31 +166,33 @@
                     <span class="fw-semibold">Cómo Llegar</span>
                 </div>
                 <div class="p-4">
-                    <div class="map-placeholder mb-4">
-                        <div class="text-center text-muted">
-                            <i class="bi bi-map fs-1 opacity-40 d-block mb-2"></i>
-                            <small>Mapa interactivo</small>
-                        </div>
+                    {{-- Mapa OpenStreetMap – ubicación de referencia: Acuario de Veracruz --}}
+                    <div class="map-wrapper mb-4">
+                        <iframe
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=-96.1415%2C19.1980%2C-96.1295%2C19.2080&amp;layer=mapnik&amp;marker=19.2030%2C-96.1355"
+                            loading="lazy"
+                            title="Ubicación Acuario Kaiyo – referencia: Acuario de Veracruz, México">
+                        </iframe>
                     </div>
                     <div class="contact-item">
                         <div class="ci-icon"><i class="bi bi-geo-alt-fill"></i></div>
                         <div>
                             <div class="fw-semibold small text-prussian">Dirección</div>
-                            <small class="text-muted">Av. del Océano 1200, Col. Marina, C.P. 06600</small>
+                            <small class="text-muted">Blvd. M. Ávila Camacho s/n, Boca del Río, Veracruz, México</small>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <div class="ci-icon"><i class="bi bi-train-front"></i></div>
+                        <div class="ci-icon"><i class="bi bi-bus-front-fill"></i></div>
                         <div>
-                            <div class="fw-semibold small text-prussian">Metro / Transporte público</div>
-                            <small class="text-muted">Estación Acuario (Línea 3) · Autobús rutas 14, 27 y 58</small>
+                            <div class="fw-semibold small text-prussian">Transporte público</div>
+                            <small class="text-muted">Rutas de autobús 4, 12 y servicios directos desde la terminal</small>
                         </div>
                     </div>
                     <div class="contact-item">
                         <div class="ci-icon"><i class="bi bi-car-front-fill"></i></div>
                         <div>
                             <div class="fw-semibold small text-prussian">Estacionamiento</div>
-                            <small class="text-muted">Estacionamiento propio gratuito con capacidad para 200 vehículos</small>
+                            <small class="text-muted">Estacionamiento en instalaciones, capacidad para 300 vehículos</small>
                         </div>
                     </div>
                 </div>
