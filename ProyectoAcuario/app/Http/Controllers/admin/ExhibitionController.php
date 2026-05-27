@@ -10,13 +10,19 @@ use Illuminate\Support\Facades\Storage;
 
 class ExhibitionController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        // 🛠️ CORREGIDO: 'timeSlots' con S mayúscula para que coincida con tu Modelo
-        $exhibitions = Exhibition::withCount(['timeSlots', 'species', 'reviews'])
-            ->orderBy('display_order')
-            ->paginate(10);
-        
+        $query = Exhibition::withCount(['timeSlots', 'species', 'reviews']);
+
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+        if ($request->has('active') && $request->active !== '') {
+            $query->where('is_active', (bool) $request->active);
+        }
+
+        $exhibitions = $query->orderBy('display_order')->paginate(10)->withQueryString();
+
         return view('admin.exhibitions.index', compact('exhibitions'));
     }
 
