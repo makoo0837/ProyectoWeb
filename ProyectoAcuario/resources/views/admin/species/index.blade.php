@@ -133,6 +133,10 @@
                                     </td>
                                     <td class="text-end pe-3">
                                         <div class="btn-group btn-group-sm">
+                                            <a href="{{ route('admin.species.show', $item->id) }}"
+                                               class="btn btn-outline-secondary btn-sm" title="Ver detalle">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
                                             <a href="{{ route('admin.species.edit', $item->id) }}"
                                                class="btn btn-outline-yale btn-sm" title="Editar">
                                                 <i class="bi bi-pencil"></i>
