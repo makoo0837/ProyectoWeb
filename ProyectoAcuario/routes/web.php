@@ -176,6 +176,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/species', [SpeciesController::class, 'adminIndex'])->name('species.index');
     Route::get('/species/create', [SpeciesController::class, 'create'])->name('species.create');
     Route::post('/species', [SpeciesController::class, 'store'])->name('species.store');
+    Route::get('/species/{id}', [SpeciesController::class, 'adminShow'])->name('species.show');
     Route::get('/species/{id}/edit', [SpeciesController::class, 'edit'])->name('species.edit');
     Route::put('/species/{id}', [SpeciesController::class, 'update'])->name('species.update');
     Route::delete('/species/{id}', [SpeciesController::class, 'destroy'])->name('species.destroy');

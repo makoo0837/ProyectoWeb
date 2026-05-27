@@ -54,6 +54,13 @@ class SpeciesController extends Controller
         return view('admin.species.index', compact('species', 'exhibitions', 'statuses'));
     }
 
+    // Detalle de especie para el administrador
+    public function adminShow($id)
+    {
+        $species = Species::with('exhibition')->findOrFail($id);
+        return view('admin.species.show', compact('species'));
+    }
+
     // Formulario de creación
     public function create()
     {
