@@ -325,7 +325,7 @@
             strengthText.className = 'text-warning small d-block mt-1';
         } else {
             strengthBar.classList.add('strength-strong');
-            strengthText.textContent = 'Contraseña fuerte ✓';
+            strengthText.textContent = 'Contraseña fuerte';
             strengthText.className = 'text-success small d-block mt-1';
         }
     });

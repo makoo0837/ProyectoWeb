@@ -233,7 +233,7 @@
                 .then(slots => {
                     timeSlotSelect.innerHTML = '<option value="">-- Elige un horario de entrada --</option>';
                     if (slots.length === 0) {
-                        timeSlotSelect.innerHTML = '<option value="">⚠️ No hay horarios disponibles para hoy</option>';
+                        timeSlotSelect.innerHTML = '<option value="">No hay horarios disponibles para esta fecha</option>';
                     } else {
                         slots.forEach(slot => {
                             // Validamos que tenga cupo disponible y esté activo

@@ -80,7 +80,7 @@
 <!-- CTA Section -->
 <section class="py-5 bg-deep-navy text-white">
     <div class="container text-center">
-        <h3 class="fw-bold mb-3">🎟️ ¿Listo para sumergirte?</h3>
+        <h3 class="fw-bold mb-3"><i class="bi bi-ticket-perforated me-2"></i>¿Listo para sumergirte?</h3>
         <p class="mb-4">Reserva tu visita ahora y asegura tu lugar en nuestra aventura submarina.</p>
         <a href="#exhibiciones" class="btn btn-outline-light btn-lg">
             <i class="bi bi-calendar-check me-2"></i>Reservar Ahora

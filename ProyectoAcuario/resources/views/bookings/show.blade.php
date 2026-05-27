@@ -154,7 +154,7 @@
     <div class="confirmation-header text-center">
         <div class="position-relative z-1">
             <i class="bi bi-check-circle-fill text-cerulean fs-1 mb-3"></i>
-            <h2 class="fw-bold mb-2">¡Reserva Confirmada! 🎉</h2>
+            <h2 class="fw-bold mb-2">¡Reserva Confirmada!</h2>
             <p class="lead mb-3 opacity-90">Gracias por visitar Acuario Kaiyo</p>
             
             <div class="booking-code">{{ $booking->booking_code }}</div>
@@ -355,7 +355,7 @@
         const code = this.textContent.trim();
         navigator.clipboard.writeText(code).then(() => {
             const original = this.textContent;
-            this.textContent = '¡Copiado! 📋';
+            this.textContent = '¡Copiado!';
             setTimeout(() => this.textContent = original, 2000);
         });
     });

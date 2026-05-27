@@ -76,7 +76,7 @@
             <!-- Especies (si existen) -->
             @if($exhibition->species->isNotEmpty())
                 <div class="mt-5">
-                    <h4 class="fw-bold text-prussian mb-3">🐠 Especies en esta exhibición</h4>
+                    <h4 class="fw-bold text-prussian mb-3"><i class="bi bi-fish me-2 text-cerulean"></i>Especies en esta exhibición</h4>
                     <div class="row g-3">
                         @foreach($exhibition->species->take(4) as $species)
                             <div class="col-6 col-md-3">

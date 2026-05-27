@@ -148,7 +148,7 @@
 
                                 <!-- Nueva Imagen -->
                                 <div class="col-md-6">
-                                    <label class="form-label-ocean">📷 {{ $exhibition->image_main ? 'Cambiar Imagen' : 'Subir Imagen Principal' }}</label>
+                                    <label class="form-label-ocean"><i class="bi bi-camera me-1"></i>{{ $exhibition->image_main ? 'Cambiar Imagen' : 'Subir Imagen Principal' }}</label>
                                     <input type="file" name="image_main" class="form-control form-control-ocean @error('image_main') is-invalid @enderror" 
                                            accept="image/*" onchange="previewImage(this)">
                                     @error('image_main')<div class="invalid-feedback-ocean">{{ $message }}</div>@enderror

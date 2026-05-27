@@ -105,10 +105,10 @@
                                 <div class="mb-3">
                                     <label class="form-label small fw-bold">Estado de la reserva</label>
                                     <select name="status" class="form-select form-select-sm">
-                                        <option value="pending"   {{ $booking->status === 'pending'   ? 'selected' : '' }}>⏳ Pendiente</option>
-                                        <option value="confirmed" {{ $booking->status === 'confirmed' ? 'selected' : '' }}>🟢 Confirmada</option>
-                                        <option value="completed" {{ $booking->status === 'completed' ? 'selected' : '' }}>🔵 Completada</option>
-                                        <option value="cancelled" {{ $booking->status === 'cancelled' ? 'selected' : '' }}>🔴 Cancelada</option>
+                                        <option value="pending"   {{ $booking->status === 'pending'   ? 'selected' : '' }}>Pendiente</option>
+                                        <option value="confirmed" {{ $booking->status === 'confirmed' ? 'selected' : '' }}>Confirmada</option>
+                                        <option value="completed" {{ $booking->status === 'completed' ? 'selected' : '' }}>Completada</option>
+                                        <option value="cancelled" {{ $booking->status === 'cancelled' ? 'selected' : '' }}>Cancelada</option>
                                     </select>
                                 </div>
 
@@ -116,9 +116,9 @@
                                     <div class="col-6">
                                         <label class="form-label small fw-bold">Estado de pago</label>
                                         <select name="payment_status" class="form-select form-select-sm">
-                                            <option value="pending"  {{ $booking->payment_status === 'pending'  ? 'selected' : '' }}>⏳ Pendiente</option>
-                                            <option value="paid"     {{ $booking->payment_status === 'paid'     ? 'selected' : '' }}>💵 Pagado</option>
-                                            <option value="refunded" {{ $booking->payment_status === 'refunded' ? 'selected' : '' }}>🔄 Reembolsado</option>
+                                            <option value="pending"  {{ $booking->payment_status === 'pending'  ? 'selected' : '' }}>Pendiente</option>
+                                            <option value="paid"     {{ $booking->payment_status === 'paid'     ? 'selected' : '' }}>Pagado</option>
+                                            <option value="refunded" {{ $booking->payment_status === 'refunded' ? 'selected' : '' }}>Reembolsado</option>
                                         </select>
                                     </div>
                                     <div class="col-6">
